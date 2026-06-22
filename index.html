@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billy — Tools & Builds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1B1E;
+    --paper: #F5F3EE;
+    --teal: #5B7B7A;
+    --rust: #D97757;
+    --gray: #8A8782;
+    --line: #E3E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header */
+  header {
+    padding: 90px 0 64px;
+    border-bottom: 1px solid #2A2B2F;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rust);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    max-width: 760px;
+    color: var(--paper);
+  }
+
+  h1 span { color: var(--gray); }
+
+  .sub {
+    margin-top: 22px;
+    font-size: 16.5px;
+    color: #B8B5AD;
+    max-width: 560px;
+  }
+
+  /* Section labels */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 56px 0 24px;
+  }
+
+  .section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding-bottom: 40px;
+  }
+
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 26px 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  .status.live { background: #E4ECE9; color: #3C6B5C; }
+  .status.progress { background: #FBEDE3; color: #B05A2F; }
+  .status.planned { background: #ECEAE4; color: #8A8782; }
+
+  .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .status.live::before { background: #3C8C6F; }
+  .status.progress::before { background: var(--rust); }
+  .status.planned::before { background: var(--gray); }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card p {
+    font-size: 14.5px;
+    color: #5C5A55;
+    flex-grow: 1;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .open-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .open-link svg { width: 13px; height: 13px; }
+
+  .card.disabled { opacity: 0.55; }
+  .card.disabled .open-link { color: var(--gray); }
+  .card.disabled:hover { transform: none; border-color: transparent; cursor: default; }
+
+  /* Embedded tool section */
+  .embed-frame {
+    grid-column: 1 / -1;
+    background: var(--paper);
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 70px;
+  }
+
+  .embed-frame iframe {
+    width: 100%;
+    height: 640px;
+    border: none;
+    display: block;
+  }
+
+  .embed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .embed-head .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 40px;
+    padding: 32px 0 60px;
+    border-top: 1px solid #2A2B2F;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--gray);
+  }
+
+  footer a { color: var(--teal); }
+
+  :focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Workbench — actively building</div>
+    <h1>Tools I'm building, <span>live as I ship them.</span></h1>
+    <p class="sub">A running collection of software I've built — some finished, some mid-build, all functional. Estimating tools, creative workflows, and whatever's next.</p>
+  </header>
+
+  <div class="section-head">
+    <h2>Tools</h2>
+    <span class="count">04 listed</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- Tool 1: Manual Takeoff -->
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">Construction</span>
+        <span class="status live">live</span>
+      </div>
+      <h3>Material Takeoff — Manual</h3>
+      <p>Enter measurements directly and generate a structured material list for bidding. Built for contractors who already know their numbers and just need it organized fast.</p>
+      <div class="card-foot">
+        <a href="#" class="open-link" target="_blank" rel="noopener">
+          Open tool
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tool 2: AI Vision Takeoff -->
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">Construction</span>
+        <span class="status progress">in progress</span>
+      </div>
+      <h3>Material Takeoff — Blueprint AI</h3>
+      <p>Upload a blueprint, let computer vision read dimensions and generate the takeoff automatically. Labor hours + full bid builder coming next.</p>
+      <div class="card-foot">
+        <a href="#" class="open-link" target="_blank" rel="noopener">
+          Open tool
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tool 3: Placeholder for next build -->
+    <div class="card disabled">
+      <div class="card-top">
+        <span class="tag">Next up</span>
+        <span class="status planned">planned</span>
+      </div>
+      <h3>Bid Builder</h3>
+      <p>Takes a completed takeoff, applies labor rates and markup, and outputs a client-ready bid. The natural next step once takeoff data is structured.</p>
+      <div class="card-foot">
+        <span class="open-link">Not yet live</span>
+      </div>
+    </div>
+
+    <!-- Tool 4: Sober Living Portal (coming soon) -->
+    <div class="card disabled">
+      <div class="card-top">
+        <span class="tag">Sober Living</span>
+        <span class="status planned">coming soon</span>
+      </div>
+      <h3>Client Portal</h3>
+      <p>A secure portal for sober living residents — individual logins, private document uploads, and account-level access controls so no client can ever see another client's information.</p>
+      <div class="card-foot">
+        <span class="open-link">Not yet live</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-head">
+    <h2>Embedded</h2>
+    <span class="count">Run directly on this page</span>
+  </div>
+
+  <div class="grid">
+    <div class="embed-frame">
+      <div class="embed-head">
+        <span class="name">Material Takeoff — Manual</span>
+        <span class="tag">embed</span>
+      </div>
+      <!-- Replace src with your deployed tool's URL once available -->
+      <iframe src="about:blank" title="Material Takeoff tool"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    <span>Built and maintained by Billy</span>
+    <a href="mailto:you@example.com">Get in touch</a>
+  </footer>
+</div>
+
+</body>
+</html>
